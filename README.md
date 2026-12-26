@@ -4,12 +4,24 @@ for i in `seq 1 3`; do dig @doh.co.fo +https=/dns-query/doh_TKBqOYfo0MXE27TDaiNJ
 ```
 for i in $(seq 0 255); do
   (
-    curl http://www.cloudflare.com \
-      --resolve www.cloudflare.com:80:172.65.90.$i \
+    curl ip.sb --resolve ip.sb:80:172.65.90.$i \
       -I -s --connect-timeout 2 -m 3 \
       | tr -d '\r' \
       | grep -i '^cf-ray:' \
       | awk -v ip="172.65.90.$i" '{split($2, colo, "-"); print ip, colo[2]}'
+  ) &
+done | sort -V
+```
+```
+for i in $(seq 0 255); do
+  (
+    ip="172.64.52.$i"
+    t=$(curl --resolve speed.cloudflare.com:80:$ip -s speed.cloudflare.com/cdn-cgi/trace -o /dev/null -w '%{time_total}')
+    if [ $? -eq 0 ] && [ -n "$t" ]; then
+      echo "$ip $t"
+    else
+      echo "$ip timeout"
+    fi
   ) &
 done | sort -V
 ```
