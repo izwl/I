@@ -1,6 +1,6 @@
 ```
-time seq 1 40 | xargs -P20 -I{} curl -x 192.168.12.12:1080 http://google.com/generate_204 -w '%{time_total}\n'
-time seq 1 40 | xargs -P20 -I{} curl -x 192.168.78.90:7890 http://google.com/generate_204 -w '%{time_total}\n'
+time seq 1 40 | xargs -P40 -I{} curl -x 192.168.12.12:1080 http://google.com/generate_204 -w '%{time_total}\n'
+time seq 1 40 | xargs -P40 -I{} curl -x 192.168.78.90:7890 http://google.com/generate_204 -w '%{time_total}\n'
 time seq 1 40 | xargs -P40 -I{} curl -x 192.168.26.4:30001 http://google.com/generate_204 -w '%{time_total}\n'
 ```
 ```
